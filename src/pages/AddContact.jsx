@@ -47,7 +47,7 @@ export const AddContact = () => {
         [id, store.contacts]
 
     );
-    
+
     const [contact, setContact] =
 
         useState({
@@ -104,7 +104,6 @@ export const AddContact = () => {
             navigate("/contacts");
 
         };
-
 
     return (
 
