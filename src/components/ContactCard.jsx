@@ -14,7 +14,7 @@ export const ContactCard = ({ contact }) => {
                 <p>📧 {contact.email}</p>
                 <button
 
-                    className="btn btn-warning me-2"
+                    className= "btn btn-warning me-2"
 
 
                     onClick={() =>

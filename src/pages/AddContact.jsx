@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import useGlobalReducer from "../hooks/useGlobalReducer";
+import { Link } from "react-router-dom";
 
 
 export const AddContact = () => {
@@ -197,9 +198,33 @@ export const AddContact = () => {
 
                 >
 
-                    Save
+                    {
+
+                        id
+
+                            ?
+
+                            "Update Contact"
+
+                            :
+
+                            "Save Contact"
+
+                    }
 
                 </button>
+
+                <Link
+
+                    to="/contacts"
+
+                    className="btn btn-secondary ms-3"
+
+                >
+
+                    Back to contacts
+
+                </Link>
 
 
 
