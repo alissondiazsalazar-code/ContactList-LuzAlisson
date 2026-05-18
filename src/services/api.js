@@ -5,6 +5,7 @@ const AGENDA =
     "luzalisson_contact_list";
 
 
+
 export const getContacts =
     async () => {
 
@@ -36,8 +37,10 @@ export const addContact =
                 method: "POST",
 
                 headers: {
+
                     "Content-Type":
                         "application/json"
+
                 },
 
                 body:
