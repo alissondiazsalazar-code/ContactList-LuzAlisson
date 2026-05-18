@@ -20,10 +20,10 @@ export const router = createBrowserRouter(
 
     // Root Route: All navigation will start from here.
     <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
-      
+
       <Route path="/" element={<Home />} />
       <Route path="/contacts" element={<Contacts />} />
-      <Route path="/add-contact" element={<AddContact />} />
+      <Route path="/add-contact/:id?" element={<AddContact />} />
 
     </Route>
 

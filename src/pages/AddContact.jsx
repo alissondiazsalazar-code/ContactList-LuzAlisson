@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import useGlobalReducer from "../hooks/useGlobalReducer";
 
 
@@ -6,6 +7,8 @@ export const AddContact = () => {
 
 
     const { actions } = useGlobalReducer();
+    const { id } = useParams();
+    const navigate = useNavigate();
     const [contact, setContact] =
 
         useState({
@@ -19,6 +22,8 @@ export const AddContact = () => {
             address: ""
 
         });
+
+
 
 
 
@@ -41,31 +46,25 @@ export const AddContact = () => {
     const handleSubmit =
 
         async (e) => {
-
             e.preventDefault();
 
+            if (id) {
 
-            await actions.createContact(
+                await actions.editContact(id, contact);
 
-                contact
+            }
 
-            );
+            else {
+
+                await actions.createContact(contact);
+
+            }
 
 
-            setContact({
 
-                name: "",
-
-                phone: "",
-
-                email: "",
-
-                address: ""
-
-            });
+            navigate("/contacts");
 
         };
-
 
 
     return (
