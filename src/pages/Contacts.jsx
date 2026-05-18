@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import useGlobalReducer from "../hooks/useGlobalReducer";
+import { ContactCard } from "../components/ContactCard";
 
 
 export const Contacts = () => {
@@ -34,36 +35,15 @@ export const Contacts = () => {
 
                     (contact) => (
 
-                        <div
+
+                        <ContactCard
 
                             key={contact.id}
 
-                            className="border p-3 mb-2"
+                            contact={contact}
 
-                        >
+                        />
 
-                            <h5>
-
-                                {contact.name}
-
-                            </h5>
-
-
-                            <p>
-
-                                {contact.phone}
-
-                            </p>
-
-
-                            <p>
-
-                                {contact.email}
-
-                            </p>
-
-
-                        </div>
 
                     )
 
