@@ -6,9 +6,48 @@ import useGlobalReducer from "../hooks/useGlobalReducer";
 export const AddContact = () => {
 
 
-    const { actions } = useGlobalReducer();
+    const { store, actions } = useGlobalReducer();
     const { id } = useParams();
     const navigate = useNavigate();
+    useEffect(() => {
+
+        if (id) {
+
+            let currentContact = store.contacts.find(contact =>
+
+                contact.id == id
+
+            );
+
+            if (currentContact) {
+
+                setContact({
+
+                    name:
+                        currentContact.name,
+
+                    phone:
+                        currentContact.phone,
+
+                    email:
+                        currentContact.email,
+
+                    address:
+                        currentContact.address
+
+                });
+
+            }
+
+        }
+
+
+    },
+
+        [id, store.contacts]
+
+    );
+    
     const [contact, setContact] =
 
         useState({
